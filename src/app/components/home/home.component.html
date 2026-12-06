@@ -9,32 +9,75 @@
 * or see the "LICENSE.txt" file for more details.
 -->
 
-<div class="px-4 py-5 text-center" style="background-color: #ccffcc;">
-  <img class="d-block mx-auto mb-4 oriented-icon" src="assets/app-icons/icon-512x512.png" alt="" style="width: 192px">
-  <h1 class="display-5 fw-bold">SuperCodingBall</h1>
-  <div class="col-lg-6 mx-auto">
-    <p class="lead mb-4">{{"HOME.MOTTO" | translate }}</p>
-    <div class="justify-content-sm-center">
+<div class="text-center d-flex flex-column h-100" style="background-color: #ccffcc;">
+  <div class="px-4 pt-5 flex-grow-1">
+    <img class="d-block mx-auto mb-4 oriented-icon" src="assets/app-icons/icon-512x512.png" alt="" style="width: 192px">
+    <h1 class="display-5 fw-bold">SuperCodingBall</h1>
+    <div class="col-lg-6 mx-auto">
+      <p class="lead mb-4">{{"HOME.MOTTO" | translate }}</p>
+      <div class="justify-content-sm-center">
+        <button
+          type="button"
+          class="btn btn-primary btn-lg px-4 m-2"
+          routerLink="/offline-opponents"
+        >
+          {{"HOME.BUTTON_PLAY_OFFLINE" | translate }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-danger btn-lg px-4 m-2"
+          (click)='goOnline()'
+        >
+          {{"HOME.BUTTON_PLAY_ONLINE" | translate }}
+        </button>
+      </div>
+      <div class="justify-content-sm-center">
+        <button
+          type="button"
+          class="btn btn-warning btn-lg px-4 m-2"
+          routerLink="/howto"
+        >
+          {{"HOME.BUTTON_HOW_TO" | translate }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-outline-dark btn-lg px-4 m-2"
+          routerLink="/about"
+        >
+          {{"HOME.BUTTON_ABOUT" | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+  <div ngbDropdown placement="top" class="mb-4">
+    <button
+      type="button"
+      class="btn btn-dark"
+      id="language-menu"
+      ngbDropdownToggle
+      aria-label="Language"
+    >
+      <img src="assets/icons/language-solid.png" class="icon24" alt="">
+    </button>
+    <div ngbDropdownMenu aria-labelledby="language-menu">
       <button
         type="button"
-        class="btn btn-primary btn-lg px-4 m-2"
-        routerLink="/offline-opponents">
-        {{"HOME.BUTTON_PLAY_OFFLINE" | translate }}
+        ngbDropdownItem
+        [class.active]="selectedLanguage === 'auto'"
+        (click)="selectLanguage('auto')"
+      >
+        auto
       </button>
-      <button
-        type="button"
-        class="btn btn-danger btn-lg px-4 m-2"
-        (click)='goOnline()'>
-        {{"HOME.BUTTON_PLAY_ONLINE" | translate }}
-      </button>
-    </div>
-    <div>
-      <button type="button" class="btn btn-warning btn-lg px-4 m-2"
-              routerLink="/howto">{{"HOME.BUTTON_HOW_TO" | translate }}</button>
-    </div>
-    <div>
-      <button type="button" class="btn btn-outline-dark btn-lg px-4 m-2"
-              routerLink="/about">{{"HOME.BUTTON_ABOUT" | translate }}</button>
+      @for (language of supportedLanguages; track language.isoId) {
+        <button
+          type="button"
+          ngbDropdownItem
+          [class.active]="selectedLanguage === language.isoId"
+          (click)="selectLanguage(language.isoId)"
+        >
+          {{ language.name }}
+        </button>
+      }
     </div>
   </div>
 </div>

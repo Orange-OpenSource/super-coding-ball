@@ -12,22 +12,33 @@
 import {Component, OnDestroy, ViewChild} from '@angular/core';
 import {Router, RouterLink} from '@angular/router';
 import {LocalStorageService} from '../../services/local-storage.service';
-import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
+import {NgbDropdownModule, NgbModal} from '@ng-bootstrap/ng-bootstrap';
 import {TranslateModule} from '@ngx-translate/core';
+import {supportedLangInfo} from '../../services/supported-languages-service';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, TranslateModule],
+  imports: [RouterLink, TranslateModule, NgbDropdownModule],
   templateUrl: './home.component.html'
 })
 export class HomeComponent implements OnDestroy {
   @ViewChild('online_info') private onlineInfoModal: any;
   @ViewChild('offline_info') private offlineInfoModal: any;
 
+  readonly supportedLanguages = supportedLangInfo;
+  selectedLanguage: string;
+
   constructor(
     private router: Router,
     private modalService: NgbModal,
     private localStorageService: LocalStorageService) {
+    this.selectedLanguage = this.localStorageService.getPreferredLanguage();
+  }
+
+  selectLanguage(language: string): void {
+    this.localStorageService.setPreferredLanguage(language);
+    this.selectedLanguage = language;
+    location.reload();
   }
 
   goOnline(): void {

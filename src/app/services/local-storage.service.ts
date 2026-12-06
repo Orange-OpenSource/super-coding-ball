@@ -15,6 +15,14 @@ import {Injectable, isDevMode} from '@angular/core';
   providedIn: 'root'
 })
 export class LocalStorageService {
+  getPreferredLanguage(): string {
+    return localStorage.getItem('preferred-language') ?? 'auto';
+  }
+
+  setPreferredLanguage(language: string): void {
+    localStorage.setItem('preferred-language', language);
+  }
+
   getTrackingDisabledStatus(): boolean {
     return localStorage.getItem('tracking-disabled') === 'true';
   }

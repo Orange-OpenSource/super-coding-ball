@@ -11,20 +11,23 @@
 
 import {TranslateService} from '@ngx-translate/core';
 import {Injectable} from '@angular/core';
+import {LocalStorageService} from './local-storage.service';
 
-const defaultLangInfo = {isoId:'en', rtl: false};
+const defaultLangInfo = {isoId:'en', name: 'English', rtl: false};
+// Languages order and names are taken from Scratch:
+// https://github.com/scratchfoundation/scratch-l10n/blob/master/src/supported-locales.mjs
 export const supportedLangInfo = Array.from([
   defaultLangInfo,
-  {isoId:'fr', rtl: false},
-  {isoId:'es', rtl: false},
-  {isoId:'de', rtl: false},
-  {isoId:'ru', rtl: false},
-  {isoId:'he', rtl: true},
-  {isoId:'ar', rtl: true},
-  {isoId:'nl', rtl: false},
-  {isoId: 'ja', rtl: false},
-  {isoId: 'ko', rtl: false},
-  {isoId: 'zh', rtl: false},
+  {isoId: 'ar', name: 'العربية', rtl: true},
+  {isoId: 'de', name: 'Deutsch', rtl: false},
+  {isoId: 'es', name: 'Español', rtl: false},
+  {isoId: 'fr', name: 'Français', rtl: false},
+  {isoId: 'ko', name: '한국어', rtl: false},
+  {isoId: 'he', name: 'עִבְרִית', rtl: true},
+  {isoId: 'nl', name: 'Nederlands', rtl: false},
+  {isoId: 'ja', name: '日本語', rtl: false},
+  {isoId: 'ru', name: 'Русский', rtl: false},
+  {isoId: 'zh', name: '简体中文', rtl: false},
 ])
 
 @Injectable({
@@ -32,7 +35,7 @@ export const supportedLangInfo = Array.from([
 })
 
 export class SupportedLanguagesServices {
-  constructor(public translate: TranslateService) {
+  constructor(public translate: TranslateService, public localStorageService: LocalStorageService) {
     translate.addLangs(supportedLangInfo.map(lang => lang.isoId));
     // Default lang used for legal pages
     translate.setFallbackLang(defaultLangInfo.isoId);
@@ -40,7 +43,8 @@ export class SupportedLanguagesServices {
   }
 
   public getCurrentLangInfo() {
-    const supportedLang = supportedLangInfo.find(lang => lang.isoId === this.translate.getBrowserLang());
+    const currentLang = this.localStorageService.getPreferredLanguage() === 'auto' ? this.translate.getBrowserLang() : this.localStorageService.getPreferredLanguage();
+    const supportedLang = supportedLangInfo.find(lang => lang.isoId === currentLang);
     return supportedLang ? {...supportedLang, default: false} : {...defaultLangInfo, default: true};
   }
 
