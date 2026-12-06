@@ -43,7 +43,7 @@ Dans tous les cas, SuperCodingBall va stocker le pseudo (modifiable), les blocs 
 
 SuperCodingBall utilise l'excellente bibliothèque [Blockly](https://www.blockly.com) pour gérer les interactions avec les blocs.
 
-Pour générer les blocs personalisés, on peut utiliser les [Blockly Developer Tools](https://blockly-demo.appspot.com/static/demos/blockfactory/index.html), la source des blocs étant stockée [ici](./src/assets/blocks/library.xml).
+Pour générer les blocs personalisés, on peut utiliser les [Blockly Developer Tools](https://docs.blockly.com/guides/create-custom-blocks/blockly-developer-tools), la source des blocs étant stockée [ici](./src/assets/blocks/library_factory_export.txt).
 
 Une fois le fichier [blocks.json](./src/assets/blocks/blocks.json) généré, il faut le modifier pour ajouter les styles, extensions et traductions.
 

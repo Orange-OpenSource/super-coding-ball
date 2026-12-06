@@ -1,6 +1,8 @@
 [
   {
     "type": "custom_if",
+    "tooltip": "",
+    "helpUrl": "",
     "message0": "%{BKY_CUSTOM_IF}",
     "args0": [
       {
@@ -17,14 +19,14 @@
         "name": "ELSE"
       }
     ],
-    "inputsInline": false,
     "previousStatement": null,
-    "style": "condition_blocks",
-    "tooltip": "",
-    "helpUrl": ""
+    "inputsInline": false,
+    "style": "condition_blocks"
   },
   {
     "type": "custom_compare",
+    "tooltip": "",
+    "helpUrl": "",
     "message0": "%1 %2 %3 %4",
     "args0": [
       {
@@ -47,7 +49,8 @@
         ]
       },
       {
-        "type": "input_dummy"
+        "type": "input_dummy",
+        "name": "NAME"
       },
       {
         "type": "input_value",
@@ -56,76 +59,80 @@
       }
     ],
     "output": "Boolean",
-    "style": "condition_blocks",
-    "tooltip": "",
-    "helpUrl": ""
+    "style": "condition_blocks"
   },
   {
     "type": "event_ball_mine",
+    "tooltip": "",
+    "helpUrl": "",
     "message0": "%{BKY_WHEN_HAVE_BALL}",
     "args0": [
       {
-        "type": "input_dummy"
+        "type": "input_dummy",
+        "name": "NAME"
       },
       {
         "type": "input_statement",
         "name": "DO"
       }
     ],
-    "style": "event_blocks",
-    "tooltip": "",
-    "helpUrl": ""
+    "style": "event_blocks"
   },
   {
     "type": "event_ball_teammate",
+    "tooltip": "",
+    "helpUrl": "",
     "message0": "%{BKY_WHEN_TEAMMATE_HAS_BALL}",
     "args0": [
       {
-        "type": "input_dummy"
+        "type": "input_dummy",
+        "name": "NAME"
       },
       {
         "type": "input_statement",
         "name": "DO"
       }
     ],
-    "style": "event_blocks",
-    "tooltip": "",
-    "helpUrl": ""
+    "style": "event_blocks"
   },
   {
     "type": "event_ball_opponent",
+    "tooltip": "",
+    "helpUrl": "",
     "message0": "%{BKY_WHEN_OPPONENT_HAS_BALL}",
     "args0": [
       {
-        "type": "input_dummy"
+        "type": "input_dummy",
+        "name": "NAME"
       },
       {
         "type": "input_statement",
         "name": "DO"
       }
     ],
-    "style": "event_blocks",
-    "tooltip": "",
-    "helpUrl": ""
+    "style": "event_blocks"
   },
   {
     "type": "event_ball_none",
+    "tooltip": "",
+    "helpUrl": "",
     "message0": "%{BKY_WHEN_NOONE_HAS_BALL}",
     "args0": [
       {
-        "type": "input_dummy"
+        "type": "input_dummy",
+        "name": "NAME"
       },
       {
         "type": "input_statement",
         "name": "DO"
       }
     ],
-    "style": "event_blocks",
-    "tooltip": "",
-    "helpUrl": ""
+    "style": "event_blocks"
   },
   {
     "type": "shoot",
+    "tooltip": "",
+    "helpUrl": "",
     "message0": "%{BKY_SHOOT_TO}",
     "args0": [
       {
@@ -138,12 +145,12 @@
       }
     ],
     "previousStatement": null,
-    "style": "action_blocks",
-    "tooltip": "",
-    "helpUrl": ""
+    "style": "action_blocks"
   },
   {
     "type": "move",
+    "tooltip": "",
+    "helpUrl": "",
     "message0": "%{BKY_GO_TO}",
     "args0": [
       {
@@ -156,12 +163,12 @@
       }
     ],
     "previousStatement": null,
-    "style": "action_blocks",
-    "tooltip": "",
-    "helpUrl": ""
+    "style": "action_blocks"
   },
   {
     "type": "sprint",
+    "tooltip": "",
+    "helpUrl": "",
     "message0": "%{BKY_SPRINT_TO}",
     "args0": [
       {
@@ -174,22 +181,27 @@
       }
     ],
     "previousStatement": null,
-    "style": "action_blocks",
-    "tooltip": "",
-    "helpUrl": ""
+    "style": "action_blocks"
   },
   {
     "type": "call_for_ball",
-    "message0": "%{BKY_CALL_FOR_BALL}",
-    "previousStatement": null,
-    "style": "action_blocks",
     "tooltip": "",
-    "helpUrl": ""
+    "helpUrl": "",
+    "message0": "%{BKY_CALL_FOR_BALL}",
+    "args0": [
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      }
+    ],
+    "previousStatement": null,
+    "style": "action_blocks"
   },
-
   {
     "type": "goal",
-    "message0": "%1",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%1 %2",
     "args0": [
       {
         "type": "field_dropdown",
@@ -204,16 +216,20 @@
             "GOAL_OWN"
           ]
         ]
+      },
+      {
+        "type": "input_dummy",
+        "name": "NAME"
       }
     ],
     "output": "place",
-    "style": "position_blocks",
-    "tooltip": "",
-    "helpUrl": ""
+    "style": "position_blocks"
   },
   {
     "type": "grid",
-    "message0": "%1 %2",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%1 %2 %3",
     "args0": [
       {
         "type": "field_dropdown",
@@ -266,51 +282,61 @@
             "5"
           ]
         ]
+      },
+      {
+        "type": "input_dummy",
+        "name": "NAME"
       }
     ],
     "output": "place",
-    "style": "position_blocks",
-    "tooltip": "",
-    "helpUrl": ""
+    "style": "position_blocks"
   },
   {
     "type": "position",
-    "message0": "%{BKY_MY_TARGET_POSITION}",
-    "output": "place",
-    "style": "position_blocks",
     "tooltip": "",
-    "helpUrl": ""
+    "helpUrl": "",
+    "message0": "%{BKY_MY_TARGET_POSITION}",
+    "args0": [
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      }
+    ],
+    "output": "place",
+    "style": "position_blocks"
   },
   {
     "type": "middle",
+    "tooltip": "",
+    "helpUrl": "",
     "message0": "%{BKY_MIDDLE_BETWEEN}",
     "args0": [
       {
         "type": "input_value",
         "name": "POS1",
+        "align": "RIGHT",
         "check": [
           "place",
           "player"
-        ],
-        "align": "RIGHT"
+        ]
       },
       {
         "type": "input_value",
         "name": "POS2",
+        "align": "RIGHT",
         "check": [
           "place",
           "player"
-        ],
-        "align": "RIGHT"
+        ]
       }
     ],
     "output": "place",
-    "style": "position_blocks",
-    "tooltip": "",
-    "helpUrl": ""
+    "style": "position_blocks"
   },
   {
     "type": "player",
+    "tooltip": "",
+    "helpUrl": "",
     "message0": "%{BKY_PLAYER}",
     "args0": [
       {
@@ -328,7 +354,8 @@
         ]
       },
       {
-        "type": "input_dummy"
+        "type": "input_dummy",
+        "name": "NAME"
       },
       {
         "type": "field_dropdown",
@@ -367,7 +394,8 @@
         ]
       },
       {
-        "type": "input_dummy"
+        "type": "input_dummy",
+        "name": "NAME"
       },
       {
         "type": "field_dropdown",
@@ -392,70 +420,81 @@
         ]
       }
     ],
-    "inputsInline": false,
     "output": "player",
+    "inputsInline": false,
     "style": "position_blocks",
-    "tooltip": "",
-    "helpUrl": "",
     "extensions": ["player_needs_a_reference_position_extension"]
   },
   {
     "type": "ball",
-    "message0": "%{BKY_BALL}",
-    "output": "place",
-    "style": "position_blocks",
     "tooltip": "",
-    "helpUrl": ""
+    "helpUrl": "",
+    "message0": "%{BKY_BALL}",
+    "args0": [
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      }
+    ],
+    "output": "place",
+    "style": "position_blocks"
   },
   {
     "type": "myself",
-    "message0": "%{BKY_MYSELF}",
-    "output": "player",
-    "style": "position_blocks",
     "tooltip": "",
-    "helpUrl": ""
+    "helpUrl": "",
+    "message0": "%{BKY_MYSELF}",
+    "args0": [
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      }
+    ],
+    "output": "player",
+    "style": "position_blocks"
   },
   {
     "type": "distance",
+    "tooltip": "",
+    "helpUrl": "",
     "message0": "%{BKY_DISTANCE_BETWEEN}",
     "args0": [
       {
         "type": "input_value",
         "name": "FROM",
+        "align": "RIGHT",
         "check": [
           "place",
           "player"
-        ],
-        "align": "RIGHT"
+        ]
       },
       {
         "type": "input_value",
         "name": "TO",
+        "align": "RIGHT",
         "check": [
           "place",
           "player"
-        ],
-        "align": "RIGHT"
+        ]
       }
     ],
     "output": "Number",
-    "style": "value_blocks",
-    "tooltip": "",
-    "helpUrl": ""
+    "style": "value_blocks"
   },
   {
     "type": "place",
-    "lastDummyAlign0": "RIGHT",
+    "tooltip": "",
+    "helpUrl": "",
     "message0": "%{BKY_PLACE_COL_LINE} ",
     "args0": [
       {
         "type": "input_value",
         "name": "ITEM",
+        "align": "RIGHT",
         "check": [
           "place",
           "player"
-        ],
-        "align": "RIGHT"
+        ]
       },
       {
         "type": "field_dropdown",
@@ -516,15 +555,20 @@
             "0"
           ]
         ]
+      },
+      {
+        "type": "input_dummy",
+        "name": "NAME",
+        "align": "RIGHT"
       }
     ],
     "output": "Boolean",
-    "style": "condition_blocks",
-    "tooltip": "",
-    "helpUrl": ""
+    "style": "condition_blocks"
   },
   {
     "type": "energy",
+    "tooltip": "",
+    "helpUrl": "",
     "message0": "%{BKY_ENERGY_OF}",
     "args0": [
       {
@@ -534,12 +578,12 @@
       }
     ],
     "output": "Number",
-    "style": "value_blocks",
-    "tooltip": "",
-    "helpUrl": ""
+    "style": "value_blocks"
   },
   {
     "type": "closest",
+    "tooltip": "",
+    "helpUrl": "",
     "message0": "%{BKY_I_AM_CLOSEST_TO}",
     "args0": [
       {
@@ -552,12 +596,12 @@
       }
     ],
     "output": "Boolean",
-    "style": "condition_blocks",
-    "tooltip": "",
-    "helpUrl": ""
+    "style": "condition_blocks"
   },
   {
     "type": "role_and_side",
+    "tooltip": "",
+    "helpUrl": "",
     "message0": "%{BKY_ROLE_AND_SIDE}",
     "args0": [
       {
@@ -600,16 +644,20 @@
             "SIDE_ALL"
           ]
         ]
+      },
+      {
+        "type": "input_dummy",
+        "name": "NAME"
       }
     ],
     "output": "Boolean",
-    "style": "condition_blocks",
-    "tooltip": "",
-    "helpUrl": ""
+    "style": "condition_blocks"
   },
   {
     "type": "math_number",
-    "message0": "%1",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%1 %2",
     "args0": [
       {
         "type": "field_slider",
@@ -618,23 +666,33 @@
         "min": 0,
         "max": 300,
         "precision": 5
+      },
+      {
+        "type": "input_dummy",
+        "name": "NAME"
       }
     ],
     "output": "Number",
-    "style": "math_blocks",
-    "tooltip": "",
-    "helpUrl": ""
+    "style": "math_blocks"
   },
   {
     "type": "elapsed_time",
-    "message0": "%{BKY_ELAPSED_TIME}",
-    "output": "Number",
-    "style": "value_blocks",
     "tooltip": "",
-    "helpUrl": ""
+    "helpUrl": "",
+    "message0": "%{BKY_ELAPSED_TIME}",
+    "args0": [
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      }
+    ],
+    "output": "Number",
+    "style": "value_blocks"
   },
   {
     "type": "leading_team",
+    "tooltip": "",
+    "helpUrl": "",
     "message0": "%{BKY_LEADING_TEAM}",
     "args0": [
       {
@@ -654,11 +712,13 @@
             "TEAM_NONE"
           ]
         ]
+      },
+      {
+        "type": "input_dummy",
+        "name": "NAME"
       }
     ],
     "output": "Boolean",
-    "style": "condition_blocks",
-    "tooltip": "",
-    "helpUrl": ""
+    "style": "condition_blocks"
   }
 ]
