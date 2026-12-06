@@ -4,6 +4,11 @@ html, body {
   height: 100%;
 }
 
+// Black border around focused button when navigating with keyboard
+.btn:focus-visible {
+  --bs-btn-hover-border-color: black;
+}
+
 .pixelated {
   image-rendering: pixelated;
 }
