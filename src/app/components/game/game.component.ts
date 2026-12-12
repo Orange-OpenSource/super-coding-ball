@@ -638,7 +638,18 @@ export class GameComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private move(player: Player, target: SpriteCoord | Player, isSprinting: boolean): void {
-    const targetCoord = this.getSpritePosition(target);
+    let targetCoord = this.getSpritePosition(target);
+
+    // When moving toward an opponent who does not have the ball,
+    // mark them by moving right next to them, on the side closer to the ball.
+    if (target instanceof Player && player.ownTeam !== target.ownTeam && this.ball.owner !== target) {
+       const angleFromTargetToBall = this.computeAngle(targetCoord, this.ball.coord);
+       targetCoord = {
+         x: targetCoord.x + collisionDist * Math.cos(angleFromTargetToBall),
+         y: targetCoord.y + collisionDist * Math.sin(angleFromTargetToBall),
+       };
+    }
+
     // When entering, stop on target and greet
     if (player.state === PlayerState.Entering && this.computeDistance(player.coord, targetCoord) < 2) {
       player.state = PlayerState.Greeting;
