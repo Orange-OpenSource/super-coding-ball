@@ -58,9 +58,8 @@ const periodDuration = 45;
 const ownGoal: SpriteCoord = {x: widthMargin + fieldWidth / 2, y: canvasHeight - heightMargin};
 const oppGoal: SpriteCoord = {x: widthMargin + fieldWidth / 2, y: heightMargin};
 const goalDetectionMargin = 5;
-const opponentsCollisionDist = 40;
-const opponentsAvoidDist = opponentsCollisionDist * 1.5;
-const teammatesCollisionDist = 20;
+const collisionDist = 20;
+const opponentsAvoidDist = collisionDist * 1.5;
 const ballCatchingDistance = 20;
 const moveThreshold = 15;
 const shotVelocityErrorMargin = 10 / 100;
@@ -411,7 +410,6 @@ export class GameComponent implements OnInit, AfterViewInit, OnDestroy {
   private handlePlayerCollisions(player: Player): void {
     for (const otherPlayer of this.players.filter(it => it !== player && it.canHaveCollisions)) {
       const isOpponent = player.ownTeam !== otherPlayer.ownTeam;
-      const collisionDist = isOpponent ? opponentsCollisionDist : teammatesCollisionDist;
       if (this.computeDistance(player.coord, otherPlayer.coord) < collisionDist) {
         const middleX = (player.coord.x + otherPlayer.coord.x) / 2;
         const middleY = (player.coord.y + otherPlayer.coord.y) / 2;
