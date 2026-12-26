@@ -64,6 +64,7 @@ const ballCatchingDistance = 20;
 const moveThreshold = 15;
 const shotVelocityErrorMargin = 10 / 100;
 const shotVelocityMax = 18;
+const fastestCatchableShot = shotVelocityMax / 1.1;
 const shotAngleErrorMargin = 10; // in degrees
 const ballOwnerVelocity = 0.8;
 const nonBallOwnerVelocity = 1;
@@ -503,7 +504,8 @@ export class GameComponent implements OnInit, AfterViewInit, OnDestroy {
 
     for (const playerNearBall of playersNearBall) {
       // Can't catch ball if it is too fast
-      if (Math.random() * shotVelocityMax > this.ball.velocity) {
+      // Probability to catch the ball is 1 - this.ball.velocity / fastestCatchableShot
+      if (Math.random() > this.ball.velocity / fastestCatchableShot) {
         this.ball.owner = playerNearBall;
         break;
       }
