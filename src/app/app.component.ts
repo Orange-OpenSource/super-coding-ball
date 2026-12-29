@@ -62,11 +62,9 @@ export class AppComponent implements OnInit, OnDestroy {
           console.log('current version is', event.currentVersion);
           console.log('available version is', event.latestVersion);
           this.modalService.open(this.content, {size: 'sm'})
-            .result.then((updateValidated: boolean) => {
-              if (updateValidated) {
-                window.location.reload();
-              }
-            }, () => { });
+            .result.then(
+              () => window.location.reload(),
+              () => window.location.reload())
         });
     }
   }
